@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smaragda Vidali — Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0e1420;
+    --bg-alt: #121a2c;
+    --surface: #161f34;
+    --text: #edf0f6;
+    --text-dim: #9aa4bc;
+    --text-faint: #5f6c88;
+    --amber: #e2a25f;
+    --amber-dim: #9c7148;
+    --teal: #5ec8bf;
+    --hairline: rgba(237,240,246,0.09);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(94,200,191,0.35); transition: border-color .15s ease, color .15s ease; }
+  a:hover{ border-color: var(--teal); }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap{ max-width: 760px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%); border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  .spectrum-wrap{ max-width: 900px; margin: 0 auto; padding: 44px 28px 0; }
+  .spectrum-svg{ width: 100%; height: auto; display:block; }
+
+  .identity{ max-width: 760px; margin: 0 auto; padding: 18px 28px 40px; }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--text-faint); margin: 0 0 14px;
+  }
+  h1{
+    font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 6vw, 3.4rem);
+    line-height: 1.05; margin: 0 0 10px; letter-spacing: -0.01em;
+  }
+  h1 em{ font-style: italic; font-weight: 500; color: var(--amber); }
+  .subtitle{ color: var(--text-dim); font-size: 1.05rem; max-width: 46ch; margin: 0 0 26px; }
+
+  .contact-strip{
+    display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--mono); font-size: 13px; color: var(--text-dim);
+  }
+  .contact-strip span{ color: var(--text-faint); margin-right: 6px; }
+
+  .intro-block{ max-width: 760px; margin: 0 auto; padding: 34px 28px 6px; color: var(--text-dim); font-size: 1.02rem; }
+  .intro-block p{ margin: 0; }
+
+  /* ---------- Sections ---------- */
+  main{ padding: 10px 0 60px; }
+
+  section.block{ padding: 44px 0 6px; border-top: 1px solid var(--hairline); }
+  section.block:first-of-type{ border-top: none; }
+
+  .section-head{ display:flex; align-items: baseline; gap: 14px; margin: 0 0 24px; }
+  .section-num{ font-family: var(--mono); font-size: 13px; color: var(--amber-dim); letter-spacing: .05em; }
+  h2{ font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0; letter-spacing: -0.005em; }
+
+  .entry{ margin: 0 0 26px; }
+  .entry:last-child{ margin-bottom: 0; }
+
+  .entry-head{ display:flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 4px; }
+  .entry-title{ font-weight: 600; font-size: 1rem; color: var(--text); }
+  .entry-when{ font-family: var(--mono); font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
+  .entry-org{ color: var(--amber); font-size: 0.94rem; margin-bottom: 6px; }
+  .entry-place{ color: var(--text-faint); font-weight: 400; }
+  .entry-desc{ color: var(--text-dim); font-size: 0.95rem; margin: 6px 0 0; }
+
+  .thesis-title{
+    font-family: var(--serif); font-size: 1.12rem; font-style: italic; color: var(--text);
+    margin: 2px 0 10px; line-height: 1.4;
+  }
+
+  ul.plain{ list-style: none; margin: 0; padding: 0; }
+  ul.plain li{ margin-bottom: 8px; }
+
+  .refs-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px){ .refs-grid{ grid-template-columns: 1fr; } }
+  .ref-card{
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; padding: 16px 18px;
+  }
+  .ref-name{ font-weight: 600; margin-bottom: 6px; }
+  .ref-detail{ font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); line-height: 1.7; word-break: break-word; }
+
+  .skills-group{ margin-bottom: 16px; }
+  .skills-group:last-child{ margin-bottom: 0; }
+  .skills-label{ font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+  .skills-value{ color: var(--text-dim); font-size: 0.95rem; }
+  .skills-value b{ color: var(--text); font-weight: 600; }
+
+  .lang-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; }
+  @media (max-width: 560px){ .lang-grid{ grid-template-columns: 1fr; } }
+  .lang-row{ display:flex; justify-content: space-between; border-bottom: 1px dashed var(--hairline); padding-bottom: 8px; font-size: 0.95rem; }
+  .lang-row .level{ font-family: var(--mono); font-size: 12.5px; color: var(--teal); }
+
+  .pub-item{ margin-bottom: 18px; font-size: 0.96rem; color: var(--text-dim); }
+  .pub-item:last-child{ margin-bottom: 0; }
+  .pub-status{ font-family: var(--mono); font-size: 11.5px; color: var(--amber); letter-spacing: .04em; text-transform: uppercase; display:inline-block; margin-top: 4px; }
+
+  sup{ font-size: 0.68em; }
+
+  footer{ border-top: 1px solid var(--hairline); padding: 40px 0 60px; }
+  .footer-inner{ display:flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .footer-note{ font-family: var(--mono); font-size: 12px; color: var(--text-faint); line-height: 1.7; }
+  #qr-slot{ display:flex; flex-direction:column; align-items:center; border-bottom:none; }
+  #qr-slot svg{ width: 110px; height: 110px; display:block; border-radius: 6px; background:#fff; padding:6px; }
+  #qr-slot .qr-caption{ font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); text-align:center; margin-top:6px; letter-spacing:.04em; border-bottom:none; }
+  #qr-slot:hover svg{ outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  @media print{
+    body{ background:#fff; color:#111; }
+    .hero{ background:#fff; border-bottom: 1px solid #ccc; }
+    .spectrum-wrap{ display:none; }
+    a{ color:#111; border-bottom: none; }
+    h1 em, .entry-org{ color:#333; }
+    .ref-card, .surface{ background:#fafafa; border-color:#ddd; }
+    .section-num, .entry-when, .eyebrow, .skills-label{ color:#666; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="spectrum-wrap">
+    <svg class="spectrum-svg" viewBox="0 0 1200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylised near-infrared absorption spectrum with carbon isotope lines marked">
+      <defs>
+        <linearGradient id="cont" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#2a1f14"/>
+          <stop offset="45%" stop-color="#e2a25f"/>
+          <stop offset="100%" stop-color="#2a1f14"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,95 C120,60 240,40 360,58 C480,76 560,50 640,44 C760,36 860,70 960,60 C1040,52 1120,68 1200,64"
+            fill="none" stroke="url(#cont)" stroke-width="2.5" opacity="0.9"/>
+      <g stroke="#0e1420" stroke-width="1">
+        <line x1="300" y1="30" x2="300" y2="105" stroke-width="4" opacity="0.9"/>
+        <line x1="520" y1="22" x2="520" y2="112" stroke-width="8" opacity="0.95"/>
+        <line x1="720" y1="34" x2="720" y2="100" stroke-width="4" opacity="0.85"/>
+        <line x1="900" y1="26" x2="900" y2="108" stroke-width="6" opacity="0.9"/>
+      </g>
+      <line x1="520" y1="0" x2="520" y2="22" stroke="#5ec8bf" stroke-width="1" opacity="0.6"/>
+      <line x1="900" y1="0" x2="900" y2="26" stroke="#5ec8bf" stroke-width="1" opacity="0.5"/>
+      <text x="520" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#5ec8bf">¹²CO</text>
+      <text x="900" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#5ec8bf" opacity="0.75">¹³CO</text>
+    </svg>
+  </div>
+
+  <div class="identity">
+    <p class="eyebrow">Curriculum Vitae</p>
+    <h1>Smaragda <em>Vidali</em></h1>
+    <p class="subtitle">Graduate of the Department of Physics, National &amp; Kapodistrian University of Athens — currently completing an M.Sc. in Astrophysics &amp; Astronomy at Lund University.</p>
+    <div class="contact-strip">
+      <div><span>tel</span>+30 694 495 9019</div>
+      <div><span>mail</span><a href="mailto:sm6767vi-s@student.lu.se">sm6767vi-s@student.lu.se</a></div>
+      <div><span>base</span>Lund, Sweden</div>
+    </div>
+  </div>
+</div>
+
+<div class="intro-block">
+  <p>Having completed most of my coursework, I am focused on applying my skills to my research — currently using high-resolution near-infrared spectroscopy to measure carbon isotope ratios in evolved giant stars as a probe of stellar mixing and evolutionary stage.</p>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="references">
+    <div class="section-head"><span class="section-num">01</span><h2>References</h2></div>
+    <div class="refs-grid">
+      <div class="ref-card">
+        <div class="ref-name">Nils Ryde</div>
+        <div class="ref-detail">ryde@astro.lu.se<br>+46 73 390 16 58</div>
+      </div>
+      <div class="ref-card">
+        <div class="ref-name">Brian Thorsbro</div>
+        <div class="ref-detail">brian.thorsbro@fysik.lu.se<br>+46 72 737 26 26</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="section-head"><span class="section-num">02</span><h2>Education</h2></div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">M.Sc. student (120 ECTS), Division of Astrophysics</span>
+        <span class="entry-when">2025 — Sep 2026</span>
+      </div>
+      <div class="entry-org">Lund University <span class="entry-place">· Lund, Sweden</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">B.Sc., Department of Physics</span>
+        <span class="entry-when">2019 — 2024</span>
+      </div>
+      <div class="entry-org">National &amp; Kapodistrian University of Athens <span class="entry-place">· Athens, Greece</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">High School Diploma, graduated with high honours</span>
+        <span class="entry-when">2019</span>
+      </div>
+      <div class="entry-org">13th High School of Athens <span class="entry-place">· Athens, Greece</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="section-head"><span class="section-num">03</span><h2>Research Projects</h2></div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Master's Thesis</span>
+        <span class="entry-when">Sep 2025 — present</span>
+      </div>
+      <div class="thesis-title">Molecular Clocks in Giant Stars: Using the <sup>12</sup>C/<sup>13</sup>C Ratio of K and M Giants as an Evolutionary Stage Indicator</div>
+      <p class="entry-desc">Measuring carbon isotopic ratios (<sup>12</sup>C/<sup>13</sup>C) in 105 cool K- and M-type field giants using high-resolution near-infrared spectroscopy (IGRINS, R ~ 45,000). Developed an automated Python-based spectral synthesis pipeline (PySME/PISA). Found a statistically robust decrease in <sup>12</sup>C/<sup>13</sup>C with advancing evolutionary state relative to the RGB luminosity bump, alongside a metallicity-dependent mixing signature consistent with thermohaline instability models. Results contribute to the calibration of <sup>12</sup>C/<sup>13</sup>C as a spectroscopic stellar age indicator.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Undergraduate Thesis</span>
+        <span class="entry-when">2023 — 2024</span>
+      </div>
+      <div class="thesis-title">Contribution of the Accretion Disk in Ultra-Luminous X-Ray Sources</div>
+      <p class="entry-desc">Investigated the spectral characteristics of X-ray pulsars using observational data from multiple space telescopes. The primary aim was to quantify the contribution of the accretion disk to the overall X-ray pulsar spectrum across a sample of ultra-luminous X-ray sources.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Summer Research Project</span>
+        <span class="entry-when">Summer 2021</span>
+      </div>
+      <div class="thesis-title">Spin Period Evolution of High-Mass X-Ray Binary Pulsars</div>
+      <p class="entry-desc">Analysed timing data from high-mass X-ray binary pulsars as part of a supervised summer project. Enhanced programming skills in a deadline-driven research environment, and presented results to senior physicists and peers.</p>
+    </div>
+  </section>
+
+  <section class="block" id="publications">
+    <div class="section-head"><span class="section-num">04</span><h2>Publications</h2></div>
+
+    <div class="pub-item">
+      <strong>Vidali, S.</strong>, et al., <em>The <sup>12</sup>C/<sup>13</sup>C Ratio as an Evolutionary Stage Indicator for K and M Giants</em>.
+      <div class="pub-status">In preparation</div>
+    </div>
+    <div class="pub-item">
+      <em>Chemical Abundances and Chemical Evolution in the Nuclear Star Cluster and Nuclear Stellar Disc</em> (co-author).
+      <div class="pub-status">Accepted — Proceedings of the International Astronomical Union (IAU)</div>
+    </div>
+  </section>
+
+  <section class="block" id="conferences">
+    <div class="section-head"><span class="section-num">05</span><h2>Conferences &amp; Presentations</h2></div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Poster presentation</span>
+        <span class="entry-when">2026</span>
+      </div>
+      <div class="entry-org">Nordic–Baltic Astronomy Days <span class="entry-place">· Turku, Finland</span></div>
+      <p class="entry-desc">Poster on the <sup>12</sup>C/<sup>13</sup>C ratio as an evolutionary stage indicator in K and M giants.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Contributed talk (15 min)</span>
+        <span class="entry-when">2026</span>
+      </div>
+      <div class="entry-org">ASOS15 — Atomic Spectra &amp; Oscillator Strengths <span class="entry-place">· Nice, France</span></div>
+      <p class="entry-desc">Fifteen-minute talk on the molecular-clock carbon isotope work in cool giants.</p>
+    </div>
+  </section>
+
+  <section class="block" id="summer-schools">
+    <div class="section-head"><span class="section-num">06</span><h2>Summer Schools</h2></div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Summer School of Gravity and Astronomy</span>
+        <span class="entry-when">2026 · Completed</span>
+      </div>
+      <div class="entry-org">Observatory of Athens <span class="entry-place">· Athens, Greece</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">IMPRS Summer School 2026: Cosmic Multiplicity — Evolution and Fate of Binary Stars</span>
+        <span class="entry-when">Sep 2026 · Accepted</span>
+      </div>
+      <div class="entry-org">University of Heidelberg <span class="entry-place">· Heidelberg, Germany</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="employment">
+    <div class="section-head"><span class="section-num">07</span><h2>Employment</h2></div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Floor Coordinator (part-time)</span>
+        <span class="entry-when">2025 — present</span>
+      </div>
+      <div class="entry-org">MAX IV Laboratory <span class="entry-place">· Lund, Sweden</span></div>
+      <p class="entry-desc">Supporting users at the synchrotron facility during beamtime, coordinating access to beamlines and experimental areas, and assisting with practical problem-solving in an international research environment.</p>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="section-head"><span class="section-num">08</span><h2>Technical Skills</h2></div>
+
+    <div class="skills-group">
+      <div class="skills-label">Programming Languages</div>
+      <div class="skills-value"><b>Python</b> (fluent) &nbsp;·&nbsp; <b>C++</b> (proficient)</div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-label">Python Libraries</div>
+      <div class="skills-value">
+        <b>Core scientific stack:</b> NumPy, SciPy, Pandas, Matplotlib<br>
+        <b>Astrophysics-specific:</b> PySME, Astropy, Astroquery, Specutils, PISA<br>
+        <b>Statistical &amp; data analysis:</b> scikit-learn, emcee (MCMC), corner
+      </div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-label">Other Software &amp; Tools</div>
+      <div class="skills-value">MATLAB, IRAF/PyRAF, TOPCAT, DS9, LaTeX</div>
+    </div>
+    <div class="skills-group">
+      <div class="skills-label">Operating Systems</div>
+      <div class="skills-value">Linux (Ubuntu/Debian), macOS</div>
+    </div>
+  </section>
+
+  <section class="block" id="languages">
+    <div class="section-head"><span class="section-num">09</span><h2>Languages</h2></div>
+    <div class="lang-grid">
+      <div class="lang-row"><span>Greek</span><span class="level">Native</span></div>
+      <div class="lang-row"><span>English</span><span class="level">Proficient — C2</span></div>
+      <div class="lang-row"><span>French</span><span class="level">Intermediate</span></div>
+      <div class="lang-row"><span>Swedish</span><span class="level">Beginner (SFI)</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="outreach">
+    <div class="section-head"><span class="section-num">10</span><h2>Outreach &amp; Extracurricular</h2></div>
+    <ul class="plain">
+      <li><b>ALVA</b> — Student association at Lund University focused on astronomy outreach to the general public.</li>
+      <li><b>Unique Minds</b> — Outreach initiative informing high school students about the academic environment through organised open-day events.</li>
+      <li><b>Young Minds, NKUA Section</b> (European Physical Society) — Science communication beyond the university. Co-producer and occasional speaker on the section's <a href="https://open.spotify.com/show/2MI7M3SN0uRXvYAz3gjQJR" target="_blank" rel="noopener">podcast</a>.</li>
+      <li><b>COSPAR 2022</b> — Member of the volunteer team.</li>
+      <li><b>Private Tutoring</b> — Mathematics, physics, and chemistry for secondary-school students.</li>
+      <li><b>Other interests</b> — Classical violin (studied since age 6), ballet (13 years), competitive swimming (9 years).</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-note">Smaragda Vidali · Curriculum Vitae<br>Lund, Sweden</div>
+    <a id="qr-slot" href="https://smar2001.github.io/Projects/" aria-label="Link to the live version of this CV">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#0e1420" d="M1 1.5h7m2 0h6m1 0h1m1 0h2m2 0h7M1 2.5h1m5 0h1m1 0h3m3 0h3m2 0h2m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m2 0h3m4 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h6m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h3m1 0h2m2 0h1m1 0h1M1 9.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1M4 10.5h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1M2 11.5h4m1 0h1m6 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h3M2 12.5h1m2 0h2m1 0h1m3 0h1m3 0h9m3 0h1M5 13.5h9m4 0h1m4 0h2m1 0h1m1 0h2M1 14.5h5m6 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m2 0h1M1 15.5h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m2 0h1m4 0h4m1 0h2M5 16.5h2m1 0h2m2 0h4m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1M1 17.5h2m1 0h1m2 0h5m3 0h1m1 0h5m1 0h1m2 0h1m1 0h2M2 18.5h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1M1 19.5h1m2 0h1m2 0h6m1 0h1m3 0h1m4 0h3m2 0h2M2 20.5h3m3 0h1m3 0h2m2 0h4m1 0h2m2 0h2m1 0h1M1 21.5h1m1 0h1m2 0h2m2 0h1m6 0h1m3 0h5M9 22.5h1m1 0h4m2 0h5m3 0h1m1 0h3M1 23.5h7m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m3 0h2m1 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h4m2 0h5m2 0h2M1 26.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h6m1 0h2m1 0h3M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h3m1 0h1m1 0h3m2 0h1M1 28.5h1m5 0h1m5 0h1m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1M1 29.5h7m1 0h3m2 0h5m2 0h3m1 0h2m1 0h2"/></svg>
+      <div class="qr-caption">Live version →</div>
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
